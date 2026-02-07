@@ -30,6 +30,27 @@ Localizado em backend/app/tasks.py, gerencia a inteligência logística:
 
         Mapa de Calor: Registra geolocalização para análise preditiva de hotspots de acidentes.
 
+```
+energisavigia/
+├── firmware/              # Código que vai no ESP32-S3
+│   ├── src/
+│   │   ├── main.cpp       # Lógica principal (Loop de detecção)
+│   │   ├── vision.cpp     # Interface com a câmera e MHCNN
+│   │   └── alerts.cpp     # Acionamento de Buzzer e BLE Beacon
+│   ├── model/
+│   │   └── model_data.h   # MHCNN quantizada em array de bytes (Hex)
+│   └── platformio.ini     # Configurações de build
+├── backend/               # Servidor que recebe os alertas
+│   ├── app/
+│   │   ├── main.py        # API FastAPI/Flask
+│   │   ├── tasks.py       # Tasks do Celery (Envio de WhatsApp/Email)
+│   │   └── worker.py      # Configuração do Broker (Redis/RabbitMQ)
+│   ├── requirements.txt
+│   └── docker-compose.yml # Para subir o Redis e o Backend rápido
+├── docs/                  # Documentação e Fotos do Protótipo
+└── README.md              # O "Pitch" escrito com as instruções
+```
+
 ## Tecnologias Utilizadas
 #### Linguagens: C++ (Firmware), Python (Backend).
 
@@ -45,3 +66,4 @@ POSTE (ESP32-S3): Detecta aproximação perigosa -> Aciona som local -> Envia pa
 BROKER (Redis): Recebe e enfileira a demanda de segurança.
 
 WORKER (Celery): Processa o alerta, registra no banco de dados e notifica os responsáveis em tempo real.
+
